@@ -33,5 +33,12 @@ namespace RpsTest
             Assert::AreEqual("Player2", rps_winner("Paper", "Scissors"));
             Assert::AreEqual("Player2", rps_winner("Rock", "Paper"));
         }
+
+        TEST_METHOD(Invalid_Input) {
+            Assert::AreEqual("Invalid", rps_winner("rock", "Paper"));
+            Assert::AreEqual("Invalid", rps_winner("Lizard", "Spock"));
+            Assert::AreEqual("Invalid", rps_winner(NULL, "Rock"));
+            Assert::AreEqual("Invalid", rps_winner("Rock", NULL));
+        }
 	};
 }
